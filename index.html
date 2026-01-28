@@ -1,0 +1,178 @@
+<html>
+	<head>
+		<title>unit Converter App</title>
+		<style>
+*{
+font-family:Arial, sans-serif;
+box-sizing:border-box;
+}
+
+body{
+background:linear-gradient(135deg,#f5e6ca,#e8d5b7);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+min-height:100vh;
+}
+
+h1{
+margin-bottom:20px;
+font-size:42px;
+color:#333;
+}
+
+.fc{
+background:white;
+padding:30px;
+width:420px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #aaa;
+font-size:20px;
+}
+
+label{
+display:block;
+margin-top:15px;
+font-size:22px;
+}
+
+input[type=submit]{
+margin-top:20px;
+background:#4CAF50;
+color:white;
+border:none;
+cursor:pointer;
+font-size:22px;
+transition:0.3s;
+}
+
+input[type=submit]:hover{
+background:#45a049;
+transform:scale(1.05);
+}
+
+#msg{
+margin-top:20px;
+font-size:28px;
+color:#222;
+}
+</style>
+
+	</head>
+
+	<body>
+	<br/>
+	<h1>Unit Converter App</h1>
+	<div class="fc">
+		<form onsubmit="show(event)">
+		<input type ="number" step="1" id="num" placeholder="Enter value"/>
+		<br/><br/>
+		<select id = "what" onchange="changeType()">
+			<option value = "time">Time</option>
+			<option value = "distance">Distance</option>
+			<option value = "speed">Speed</option>
+		</select>
+		<label > From </label>
+		<select id = "from"></select>
+		<label > To </label>
+		<select id = "to"></select>
+
+		<input type = "submit" >
+		</form>
+		</div>
+			<br/>
+			<h2 id = "msg"></h2>
+		<script>
+			function changeType()
+			{
+				let num = document.getElementById("num");
+				let what=document.getElementById("what").value;	
+				let from=document.getElementById("from");
+				let to=document.getElementById("to");
+				let options = [];
+				from.innerHTML="";
+				to.innerHTML="";
+				
+				if (what =="time")
+				options=["seconds","minutes","hours"];
+				if (what =="distance")
+				options=["meters","kilometers","miles"];
+				if (what =="speed")
+				options=["m/s","km/h","mph"];
+
+				options.forEach(o=>{
+				from.innerHTML+=`<option>${o}</option>`;
+				to.innerHTML+=`<option>${o}</option>`;
+
+				});
+				}
+
+				changeType();
+				
+				function show (e)
+				{
+					e.preventDefault();
+
+					let num=document.getElementById("num");
+					let v=parseFloat(num.value);
+					let f=document.getElementById("from").value;
+					let t=document.getElementById("to").value;
+					if(num.value==="")
+					{
+						alert("Number cannot be empty");
+						msg.innerHTML="";
+						num.focus();
+						return;
+					}
+					if(num.value<0)
+					{
+						alert("Number cannot be less than 0");
+						msg.innerHTML="";
+						num.focus();
+						return;
+					}
+
+	
+					let res=v;
+
+					if(f==t) res=v;
+
+					// Time		
+					if(f=="minutes" && t=="seconds") res=v*60;
+					if(f=="seconds" && t=="minutes") res=v/60;
+
+					if(f=="hours" && t=="minutes") res=v*60;
+					if(f=="minutes" && t=="hours") res=v/60;
+
+					// Distance
+					if(f=="kilometers" && t=="meters") res=v*1000;
+					if(f=="meters" && t=="kilometers") res=v/1000;
+
+					if(f=="miles" && t=="kilometers") res=v*1.609;
+					if(f=="kilometers" && t=="miles") res=v/1.609;
+
+					// Speed
+					if(f=="km/h" && t=="m/s") res=v/3.6;
+					if(f=="m/s" && t=="km/h") res=v*3.6;
+
+					document.getElementById("msg").innerHTML="Result : "+res;
+
+
+				}
+	
+		</script>
+
+	</body>
+</html>
+
+		
+			
